@@ -1,0 +1,95 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="1_opt"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opt")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.06, 0.1, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -140.0
+offset_right = 200.0
+offset_bottom = 140.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Opciones y Controles"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Audio" type="VBoxContainer" parent="Panel/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MasterLabel" type="Label" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+text = "Volumen general"
+
+[node name="MasterSlider" type="HSlider" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicLabel" type="Label" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+text = "Música"
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="SfxLabel" type="Label" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+text = "Efectos de sonido"
+
+[node name="SfxSlider" type="HSlider" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="FullscreenCheck" type="CheckButton" parent="Panel/VBox/Tabs/Audio"]
+layout_mode = 2
+text = "Pantalla completa"
+
+[node name="Controles" type="ScrollContainer" parent="Panel/VBox/Tabs"]
+visible = false
+layout_mode = 2
+
+[node name="ControlsList" type="VBoxContainer" parent="Panel/VBox/Tabs/Controles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="BtnClose" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Cerrar"

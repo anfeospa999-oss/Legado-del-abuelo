@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/checkpoint_fogata.gd" id="1_chk"]
+[ext_resource type="Texture2D" path="res://assets/environment/checkpoint_fogata.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chk"]
+size = Vector2(44, 40)
+
+[node name="CheckpointFogata" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_chk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_chk")

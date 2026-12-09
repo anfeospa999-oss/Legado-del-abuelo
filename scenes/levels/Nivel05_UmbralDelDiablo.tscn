@@ -1,0 +1,366 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/nivel_05_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap5_umbral_diablo.png" id="2_bg1"]
+[ext_resource type="Texture2D" path="res://assets/environment/ground_tile.png" id="3_ground"]
+[ext_resource type="Texture2D" path="res://assets/environment/rock_platform.png" id="4_rock"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap5_far_ruinas.png" id="15_far5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap5_mid_pilares.png" id="16_mid5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fg_cap5_arcos.png" id="17_fg5"]
+[ext_resource type="Texture2D" path="res://assets/environment/pilar_umbral.png" id="18_pilar"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Tomas.tscn" id="5_tomas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Moro.tscn" id="6_moro"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/CheckpointFogata.tscn" id="7_chk"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/SpiritFlower.tscn" id="8_flower"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/JabaliSombrio.tscn" id="9_jabali"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/AnimaQuebrada.tscn" id="10_anima"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ElDiabloBoss.tscn" id="11_boss"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueOverlay.tscn" id="13_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="14_pause"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2944, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(98, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(28, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss_trig"]
+size = Vector2(40, 260)
+
+[node name="Nivel05_UmbralDelDiablo" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="AtmosphereModulate" type="CanvasModulate" parent="."]
+color = Color(0.95, 0.84, 0.86, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Layer1_Umbral" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.16, 0.05)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer1_Umbral"]
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("2_bg1")
+
+[node name="Layer2_RuinasFar" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.32, 0.12)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer2_RuinasFar"]
+visible = false
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("15_far5")
+
+[node name="Layer3_PilaresMid" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.58, 0.18)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer3_PilaresMid"]
+visible = false
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("16_mid5")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="World"]
+
+[node name="Rock1Sprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(780, 254)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_rock")
+
+[node name="Rock2Sprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(1460, 254)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_rock")
+
+[node name="Pilar_0" type="Sprite2D" parent="World/Props"]
+visible = false
+position = Vector2(540, 238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_pilar")
+
+[node name="Pilar_1" type="Sprite2D" parent="World/Props"]
+visible = false
+position = Vector2(1180, 238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_pilar")
+
+[node name="Pilar_2" type="Sprite2D" parent="World/Props"]
+visible = false
+position = Vector2(2040, 238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_pilar")
+
+[node name="GroundVisuals" type="Node2D" parent="World"]
+
+[node name="GroundSprite_0" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(64, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_1" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(192, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_2" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(320, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_3" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(448, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_4" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(576, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_5" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(704, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_6" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(832, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_7" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(960, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_8" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1088, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_9" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1216, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_10" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1344, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_11" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1472, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_12" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1600, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_13" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1728, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_14" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1856, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_15" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1984, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_16" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2112, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_17" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2240, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_18" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2368, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_19" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2496, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_20" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2624, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_21" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2752, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundSprite_22" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2880, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ground")
+
+[node name="GroundBody" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundBody"]
+position = Vector2(1472, 328)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="RockPlatform1" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RockPlatform1"]
+position = Vector2(780, 222)
+shape = SubResource("RectangleShape2D_rock")
+one_way_collision = true
+
+[node name="RockPlatform2" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RockPlatform2"]
+position = Vector2(1460, 222)
+shape = SubResource("RectangleShape2D_rock")
+one_way_collision = true
+
+[node name="WorldLeftWall" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldLeftWall"]
+position = Vector2(-14, 150)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WorldRightWall" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldRightWall"]
+position = Vector2(2890, 150)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BossLeftBarrier" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossLeftBarrier"]
+position = Vector2(2105, 150)
+shape = SubResource("RectangleShape2D_wall")
+disabled = true
+
+[node name="BossArenaTrigger" type="Area2D" parent="."]
+position = Vector2(2210, 190)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossArenaTrigger"]
+shape = SubResource("RectangleShape2D_boss_trig")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="CheckpointUmbral" parent="Interactables" instance=ExtResource("7_chk")]
+position = Vector2(1890, 298)
+checkpoint_name = "Piedra del Umbral"
+
+[node name="SpiritFlower_0" parent="Interactables" instance=ExtResource("8_flower")]
+position = Vector2(780, 212)
+
+[node name="SpiritFlower_1" parent="Interactables" instance=ExtResource("8_flower")]
+position = Vector2(1460, 212)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Jabali_01" parent="Enemies" instance=ExtResource("9_jabali")]
+position = Vector2(960, 298)
+
+[node name="Anima_01" parent="Enemies" instance=ExtResource("10_anima")]
+position = Vector2(1380, 200)
+
+[node name="Anima_02" parent="Enemies" instance=ExtResource("10_anima")]
+position = Vector2(1740, 200)
+
+[node name="ElDiabloBoss" parent="." instance=ExtResource("11_boss")]
+position = Vector2(2580, 298)
+
+[node name="Moro" parent="." instance=ExtResource("6_moro")]
+position = Vector2(82, 298)
+
+[node name="Tomas" parent="." instance=ExtResource("5_tomas")]
+position = Vector2(120, 298)
+
+[node name="ForegroundParallax" type="ParallaxBackground" parent="."]
+layer = 2
+visible = false
+
+[node name="Layer5_Arcos" type="ParallaxLayer" parent="ForegroundParallax"]
+motion_scale = Vector2(1.25, 1.0)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ForegroundParallax/Layer5_Arcos"]
+scale = Vector2(0.5, 0.5)
+centered = false
+modulate = Color(1, 1, 1, 0.72)
+texture = ExtResource("17_fg5")
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="DialogueOverlay" parent="." instance=ExtResource("13_dlg")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("14_pause")]
+
+[node name="CreditsLayer" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="CreditsPanel" type="PanelContainer" parent="CreditsLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -115.0
+offset_right = 215.0
+offset_bottom = 115.0
+
+[node name="VBox" type="VBoxContainer" parent="CreditsLayer/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CreditsLayer/CreditsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "EL LEGADO DEL ABUELO: FIN DE LA HISTORIA"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="CreditsLayer/CreditsPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Gracias por acompañar a Tomás, Eusebio y Moro desde el Sur del Tolima hasta los Llanos Orientales.\n\nMotor: Godot 4.7.2  |  Inspirado en la tradición rural y el folclore colombiano."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnMenu" type="Button" parent="CreditsLayer/CreditsPanel/VBox"]
+layout_mode = 2
+text = "Volver al menú principal"

@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_overlay.gd" id="1_dlg"]
+
+[node name="DialogueOverlay" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_dlg")
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -94.0
+offset_right = -24.0
+offset_bottom = -12.0
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.48, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tomás"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "..."
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 9
+text = "[E / Espacio] Continuar"
+horizontal_alignment = 2

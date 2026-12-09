@@ -1,0 +1,465 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/nivel_03_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap3_rio_magdalena.png" id="2_bg1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fg_layer5_trunks.png" id="3_fg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap3_far_penas.png" id="21_far3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_cap3_mid_ribera.png" id="22_mid3"]
+[ext_resource type="Texture2D" path="res://assets/environment/ground_tile.png" id="4_ground"]
+[ext_resource type="Texture2D" path="res://assets/environment/rock_platform.png" id="5_rock"]
+[ext_resource type="Texture2D" path="res://assets/environment/stone_tower.png" id="6_tower"]
+[ext_resource type="Texture2D" path="res://assets/environment/wooden_bridge.png" id="7_bridge"]
+[ext_resource type="Texture2D" path="res://assets/environment/quebrada_water.png" id="8_water"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Tomas.tscn" id="9_tomas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Moro.tscn" id="10_moro"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/InteractableClue.tscn" id="11_clue"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/CheckpointFogata.tscn" id="12_chk"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/Ladder.tscn" id="13_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/SpiritFlower.tscn" id="14_flower"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/JabaliSombrio.tscn" id="15_jabali"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/AnimaQuebrada.tscn" id="16_anima"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ElMohanBoss.tscn" id="17_boss"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="18_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueOverlay.tscn" id="19_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="20_pause"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_l"]
+size = Vector2(1920, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_r"]
+size = Vector2(1280, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge"]
+size = Vector2(160, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(98, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tower"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(28, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss_trig"]
+size = Vector2(40, 260)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sluice"]
+size = Vector2(64, 80)
+
+[node name="Nivel03_RioYCuevasMohan" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="AtmosphereModulate" type="CanvasModulate" parent="."]
+color = Color(0.84, 0.94, 0.98, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Layer1_RioMagdalena" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.18, 0.06)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer1_RioMagdalena"]
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("2_bg1")
+
+[node name="Layer2_PenasFar" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.34, 0.12)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer2_PenasFar"]
+visible = false
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("21_far3")
+
+[node name="Layer3_RiberaMid" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.58, 0.2)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Layer3_RiberaMid"]
+visible = false
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("22_mid3")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="World"]
+
+[node name="Rock1Sprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(720, 254)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_rock")
+
+[node name="Rock2Sprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(1580, 254)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_rock")
+
+[node name="StoneTowerSprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(1150, 224)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_tower")
+
+[node name="BridgeSprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(1980, 294)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bridge")
+
+[node name="SluiceGateSprite" type="Sprite2D" parent="World/Props"]
+position = Vector2(1820, 224)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_tower")
+
+[node name="WaterVisuals" type="Node2D" parent="World"]
+
+[node name="Water_0" type="Sprite2D" parent="World/WaterVisuals"]
+position = Vector2(1880, 338)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_water")
+
+[node name="Water_1" type="Sprite2D" parent="World/WaterVisuals"]
+position = Vector2(2008, 338)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_water")
+
+[node name="Water_2" type="Sprite2D" parent="World/WaterVisuals"]
+position = Vector2(2136, 338)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_water")
+
+[node name="GroundVisuals" type="Node2D" parent="World"]
+
+[node name="GroundSprite_0" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(64, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_1" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(192, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_2" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(320, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_3" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(448, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_4" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(576, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_5" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(704, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_6" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(832, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_7" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(960, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_8" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1088, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_9" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1216, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_10" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1344, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_11" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1472, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_12" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1600, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_13" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1728, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_14" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(1856, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_16" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2112, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_17" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2240, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_18" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2368, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_19" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2496, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_20" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2624, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_21" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2752, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_22" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(2880, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_23" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(3008, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_24" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(3136, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundSprite_25" type="Sprite2D" parent="World/GroundVisuals"]
+position = Vector2(3264, 322)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ground")
+
+[node name="GroundLeft" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundLeft"]
+position = Vector2(960, 328)
+shape = SubResource("RectangleShape2D_ground_l")
+
+[node name="GroundRight" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundRight"]
+position = Vector2(2688, 328)
+shape = SubResource("RectangleShape2D_ground_r")
+
+[node name="BridgeCollision" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgeCollision"]
+position = Vector2(1980, 304)
+shape = SubResource("RectangleShape2D_bridge")
+
+[node name="RockPlatform1" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RockPlatform1"]
+position = Vector2(720, 222)
+shape = SubResource("RectangleShape2D_rock")
+one_way_collision = true
+
+[node name="RockPlatform2" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RockPlatform2"]
+position = Vector2(1580, 222)
+shape = SubResource("RectangleShape2D_rock")
+one_way_collision = true
+
+[node name="TowerTopPlatform" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TowerTopPlatform"]
+position = Vector2(1150, 162)
+shape = SubResource("RectangleShape2D_tower")
+one_way_collision = true
+
+[node name="WorldLeftWall" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldLeftWall"]
+position = Vector2(-14, 150)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WorldRightWall" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldRightWall"]
+position = Vector2(3260, 150)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RiverSluiceWall" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RiverSluiceWall"]
+position = Vector2(1820, 150)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="SluiceSwitchArea" type="Area2D" parent="."]
+position = Vector2(1165, 154)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SluiceSwitchArea"]
+shape = SubResource("RectangleShape2D_sluice")
+
+[node name="BossLeftBarrier" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossLeftBarrier"]
+position = Vector2(2505, 150)
+shape = SubResource("RectangleShape2D_wall")
+disabled = true
+
+[node name="BossArenaTrigger" type="Area2D" parent="."]
+position = Vector2(2610, 190)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossArenaTrigger"]
+shape = SubResource("RectangleShape2D_boss_trig")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="LadderTower" parent="Interactables" instance=ExtResource("13_ladder")]
+position = Vector2(1097, 298)
+
+[node name="CheckpointRio" parent="Interactables" instance=ExtResource("12_chk")]
+position = Vector2(400, 298)
+checkpoint_name = "Orilla del Magdalena"
+
+[node name="CheckpointCueva" parent="Interactables" instance=ExtResource("12_chk")]
+position = Vector2(2280, 298)
+checkpoint_name = "Boca de la Cueva"
+
+[node name="CluePescador" parent="Interactables" instance=ExtResource("11_clue")]
+position = Vector2(560, 298)
+clue_id = "red_pescador"
+prompt_label = "Examinar red de pesca"
+speaker_name = "Tomás"
+dialogue_lines = Array[String](["Hay tabaco sin encender junto a la piedra. Los pescadores dicen que así se pide permiso al Mohán para cruzar su remanso."])
+
+[node name="SpiritFlower_0" parent="Interactables" instance=ExtResource("14_flower")]
+position = Vector2(720, 212)
+
+[node name="SpiritFlower_1" parent="Interactables" instance=ExtResource("14_flower")]
+position = Vector2(1580, 212)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Jabali_01" parent="Enemies" instance=ExtResource("15_jabali")]
+position = Vector2(880, 298)
+
+[node name="Anima_01" parent="Enemies" instance=ExtResource("16_anima")]
+position = Vector2(1460, 210)
+
+[node name="Anima_02" parent="Enemies" instance=ExtResource("16_anima")]
+position = Vector2(2150, 210)
+
+[node name="ElMohanBoss" parent="." instance=ExtResource("17_boss")]
+position = Vector2(2980, 298)
+
+[node name="Moro" parent="." instance=ExtResource("10_moro")]
+position = Vector2(82, 298)
+
+[node name="Tomas" parent="." instance=ExtResource("9_tomas")]
+position = Vector2(120, 298)
+
+[node name="ForegroundParallax" type="ParallaxBackground" parent="."]
+layer = 2
+visible = false
+
+[node name="Layer5_Trunks" type="ParallaxLayer" parent="ForegroundParallax"]
+motion_scale = Vector2(1.25, 1.0)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ForegroundParallax/Layer5_Trunks"]
+scale = Vector2(0.5, 0.5)
+centered = false
+modulate = Color(1, 1, 1, 0.65)
+texture = ExtResource("3_fg")
+
+[node name="HUD" parent="." instance=ExtResource("18_hud")]
+
+[node name="DialogueOverlay" parent="." instance=ExtResource("19_dlg")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("20_pause")]
+
+[node name="VictoryLayer" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="VictoryPanel" type="PanelContainer" parent="VictoryLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -95.0
+offset_right = 195.0
+offset_bottom = 95.0
+
+[node name="VBox" type="VBoxContainer" parent="VictoryLayer/VictoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VictoryLayer/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "CAPÍTULO III COMPLETADO"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="VictoryLayer/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Despertaste la 3.ª marca del machete y El Mohán despejó la ruta hacia los Llanos Orientales."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnNext" type="Button" parent="VictoryLayer/VictoryPanel/VBox"]
+layout_mode = 2
+text = "Continuar al Capítulo IV (El Silbón)"
+
+[node name="BtnMenu" type="Button" parent="VictoryLayer/VictoryPanel/VBox"]
+layout_mode = 2
+text = "Volver al menú principal"
